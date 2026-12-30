@@ -1,8 +1,9 @@
-import { chromium, expect } from "@playwright/test";
+import { chromium, expect as baseExpect } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 mkdirSync(".review", { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const baseURL = process.env.RAVAAN_URL || "http://127.0.0.1:4746";
+const expect = baseExpect.configure({ timeout: process.env.RAVAAN_URL ? 18000 : 5000 });
 const errors = [];
 async function open(width = 1366, height = 768, motion = "no-preference") {
   const page = await browser.newPage({
@@ -11,22 +12,29 @@ async function open(width = 1366, height = 768, motion = "no-preference") {
     reducedMotion: motion,
   });
   page.on("pageerror", (e) => errors.push(e.message));
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(process.env.RAVAAN_URL ? 30000 : 15000);
   return page;
 }
 try {
   const p = await open();
+  // The version controls reload the page after saving the session.
+  // The incoming HTML can be visible before the deferred handlers are ready.
+  async function switchVersion(button) {
+    await p.waitForLoadState("domcontentloaded");
+    await Promise.all([p.waitForEvent("domcontentloaded"), button.click()]);
+  }
   await p.goto("/");
+  await p.locator("[data-slide]").first().click();
   await p.getByLabel("Next service").click();
-  await expect(p.getByText("From your")).toBeVisible();
+  await expect(p.getByText("Sunday is", { exact: true })).toBeVisible();
   await p.getByLabel("Previous service").click();
   await p.getByRole("button", { name: "Track", exact: true }).click();
   await expect(p.locator(".timeline li")).toHaveCount(3);
-  await p.locator("[data-version=before]").click();
+  await switchVersion(p.locator("[data-version=before]"));
   await expect(
     p.getByText("Tracking stopped after the PHP upgrade"),
   ).toBeVisible({ timeout: 12000 });
-  await p.getByText("Use repaired tracking").click();
+  await switchVersion(p.getByText("Use repaired tracking"));
   await expect(p.locator(".timeline li")).toHaveCount(3);
   console.log("Tracking transition passed");
   await p.goto("/branches");
@@ -35,14 +43,14 @@ try {
   await p.locator("details:visible a").click();
   await expect(p.locator("[name=origin]")).toHaveValue("Multan");
   await p.locator("[name=weight]").fill("8.5");
-  await p.locator("[data-version=before]").click();
+  await switchVersion(p.locator("[data-version=before]"));
   await expect(p.locator("[data-version=before]")).toHaveAttribute(
     "aria-pressed",
     "true",
   );
   await p.getByText("Calculate rate").click();
   await expect(p.locator("#problem")).toContainText("each()");
-  await p.locator("[data-version=after]").click();
+  await switchVersion(p.locator("[data-version=after]"));
   await expect(p.locator("[data-version=after]")).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -56,10 +64,12 @@ try {
   console.log("Branch, rate, pickup passed", ref);
   const csrf = await p.locator("meta[name=csrf]").getAttribute("content");
   const denied = await p.request.post("/", {
+    headers: { Origin: baseURL },
     form: { csrf, action: "advance", ref, stage: 0 },
   });
   expect(denied.status()).toBe(403);
   const token = await p.request.post("/", {
+    headers: { Origin: baseURL },
     form: { action: "switch", version: "before" },
   });
   expect(token.status()).toBe(403);
@@ -73,6 +83,7 @@ try {
   await p.getByText("Staff sign in").click();
   await p.getByText("Fill in", { exact: true }).click();
   await p.getByRole("button", {name:"Sign in",exact:true}).click();
+  await p.waitForURL("**/desk", { waitUntil: "domcontentloaded" });
   await p.locator('[data-ref="' + ref + '"]').click();
   await expect(p.locator('[data-ref="' + ref + '"]')).toHaveAttribute(
     "data-stage",
