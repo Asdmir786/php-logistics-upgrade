@@ -81,7 +81,7 @@
 .table-copy a:hover svg {
   translate: 0 5px;
 }
-@media (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   /* Overlap the last delivery and dinner by one screen. Both layers
      stay pinned in CSS even if the scroll handler misses a frame. */
   .journey.ready .journey-hold {
@@ -344,13 +344,13 @@
   }
 }
 
-@media (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .journey-stage .waypoints,
   .journey-stage .film-title {
     opacity: var(--rail-visible, 1);
   }
 }
-@media (max-width: 740px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
   .journey-stage[data-chapter="4"] .recipe {
     top: 67%;
     right: 34%;
@@ -393,7 +393,7 @@
   fill: #ff732d;
   stroke-width: 3;
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 580px) {
+@media (prefers-reduced-motion: no-preference) {
   #delivery .method-photo {
     clip-path: inset(
       calc(12% * (1 - var(--develop, 1))) calc(8% * (1 - var(--develop, 1))) 0
@@ -432,5 +432,88 @@
   .ports:focus-within,
   #delivery .method-photo:focus-within {
     clip-path: none;
+  }
+}
+
+/* Keep the parcel, its caption and the chapter controls in the pinned frame. */
+@media (max-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .journey-stage .film-title {
+    display: none;
+  }
+  .journey-stage .story {
+    grid-template-rows: 1fr auto;
+    padding-block: 73px 10px;
+  }
+  .journey-stage .captions {
+    padding-block: 4px;
+  }
+  .captions h2 {
+    font-size: min(9.2vw, 10svh);
+  }
+  .captions .slate,
+  .table-copy .slate {
+    font-size: 13px;
+    margin-bottom: 7px;
+  }
+  .captions p,
+  .table-copy h2 + p {
+    font-size: clamp(13px, 3.6svh, 16px);
+    line-height: 1.32;
+    margin-top: 8px;
+  }
+  .table-copy {
+    padding-block: 36svh 12px;
+  }
+  .table-copy h2 {
+    font-size: min(12svh, 12vw);
+  }
+  .table-copy h2 + p {
+    margin-block: 18px 4px;
+  }
+}
+@media (max-height: 600px) and (min-width: 500px) and (prefers-reduced-motion: no-preference) {
+  .journey-stage .captions {
+    align-self: center;
+    max-width: 50vw;
+  }
+  .captions h2 {
+    font-size: min(6.4vw, 10svh);
+  }
+  .still > img,
+  .table-scene img {
+    height: 100%;
+    mask-image: none;
+  }
+  .still:not(.studio, .chart)::after,
+  .table-scene:before {
+    background: linear-gradient(90deg, #071323ef, #071323ae 44%, transparent 82%);
+  }
+  .map-shell,
+  .model {
+    top: 51%;
+    left: 75%;
+    translate: -50% -50%;
+    width: min(41vw, 62svh);
+  }
+  .model {
+    width: auto;
+    font-size: min(24vw, 31svh);
+  }
+  .journey-stage .recipe,
+  .journey-stage[data-chapter="4"] .recipe {
+    top: 50%;
+    right: 10%;
+    width: min(29vw, 32svh);
+    font-size: min(2.7vw, 3svh);
+  }
+  .sunday .table-scene {
+    justify-content: center;
+  }
+  .table-copy {
+    padding-block: 72px 12px;
+    max-width: 48vw;
+  }
+  .table-copy h2 {
+    font-size: min(9vw, 12svh);
   }
 }

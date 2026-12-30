@@ -4,9 +4,7 @@ const stage = sequence.querySelector(".journey-stage");
 const frames = sequence.querySelectorAll("[data-frame]");
 const stops = sequence.querySelectorAll("[data-stop]");
 const captions = sequence.querySelectorAll("article");
-const calm = matchMedia(
-  "(prefers-reduced-motion: reduce), (max-height: 579px)",
-);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (value, limit = 1) => Math.min(limit, Math.max(0, value));
 const route = stage.querySelector(".draw");
 const van = stage.querySelector(".van");
@@ -198,7 +196,7 @@ reverse.addEventListener("click", () => {
   redraw();
 });
 const ingredient = letter.querySelector("em");
-const narrow = matchMedia("(max-width: 740px)");
+const narrow = matchMedia("(max-width: 499px), (max-width: 740px) and (height > 600px)");
 let origin;
 let previousEnd = -1;
 function remeasure() {

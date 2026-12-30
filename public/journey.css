@@ -76,7 +76,7 @@
   color: #091d38;
   --active: #071d35;
 }
-@media (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .journey.ready {
     height: 390svh;
   }

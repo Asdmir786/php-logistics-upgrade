@@ -45,7 +45,7 @@
     height: 21px;
   }
 }
-@media (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .route-film .hero {
     position: sticky;
     top: 0;
@@ -216,7 +216,7 @@
     }
   }
 }
-@media (max-width: 740px) and (min-height: 580px) {
+@media (max-width: 740px) {
   .route-film .hero-body {
     padding-bottom: 30px;
   }
@@ -237,7 +237,7 @@
   }
 }
 
-@media (max-height: 700px) and (min-height: 580px) {
+@media (max-height: 700px) {
   .route-film .hero {
     position: relative;
     top: 0;
