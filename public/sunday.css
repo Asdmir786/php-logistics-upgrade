@@ -1,0 +1,436 @@
+.sunday {
+  position: relative;
+  isolation: isolate;
+  color: #fff9ea;
+}
+.table-scene {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #160e0b;
+  isolation: isolate;
+  overflow: hidden;
+}
+.table-scene img,
+.table-scene:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 50%;
+  z-index: -2;
+}
+.table-scene:before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #180f0ce8, #1d140bb5 27%, transparent 70%),
+    linear-gradient(transparent 75%, #140f11b0);
+}
+.table-copy p {
+  color: inherit;
+}
+.table-copy {
+  max-width: min(39vw, 630px);
+  padding: 106px 0 62px;
+}
+.table-copy h2 {
+  font-size: min(9.2vw, 15svh);
+  font-weight: 610;
+  letter-spacing: -0.062em;
+  line-height: 0.86;
+}
+.table-copy em {
+  position: relative;
+  color: #ff985a;
+  font:
+    500 1.28em/0.87 Caveat,
+    cursive;
+  white-space: nowrap;
+}
+.table-copy em svg {
+  position: absolute;
+  left: 3%;
+  bottom: -3%;
+  width: 99%;
+  height: 16%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--pen, 0);
+}
+.table-copy h2 + p {
+  max-width: 34ch;
+  margin: clamp(33px, 4vw, 68px) 0 18px;
+  font-size: clamp(17px, 1.43vw, 25px);
+  text-wrap: pretty;
+}
+.table-copy a {
+  font-weight: 630;
+  gap: 14px;
+  min-height: 48px;
+}
+.table-copy a svg {
+  color: #ff985a;
+  transition: translate 0.3s;
+}
+.table-copy a:hover svg {
+  translate: 0 5px;
+}
+@media (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+  /* Overlap the last delivery and dinner by one screen. Both layers
+     stay pinned in CSS even if the scroll handler misses a frame. */
+  .journey.ready .journey-hold {
+    height: calc(100% + 100svh);
+  }
+  .journey.ready + .sunday {
+    display: flow-root;
+  }
+  .journey.ready + .sunday::after {
+    content: "";
+    display: block;
+    height: 100svh;
+  }
+  .journey.ready + .sunday .table-scene {
+    position: sticky;
+    top: 0;
+    margin-top: -100svh;
+    clip-path: circle(
+      var(--iris, 0px) at var(--focus-x, 68%) var(--focus-y, 70%)
+    );
+  }
+  .journey-stage .recipe {
+    opacity: calc(var(--written, 0) * var(--note-visible, 1));
+  }
+  .journey-stage .captions {
+    opacity: var(--story-visible, 1);
+  }
+  .table-scene:before {
+    opacity: var(--shade, 1);
+  }
+  .table-scene img {
+    translate: var(--pan-x, 0px) var(--pan-y, 0px);
+    scale: var(--zoom, 1);
+    transform-origin: 75% 52%;
+  }
+  .table-copy {
+    opacity: var(--appear, 1);
+    translate: 0 calc(52px * (1 - var(--appear, 1)));
+  }
+
+  .sunday {
+    pointer-events: none;
+  }
+  .table-copy a {
+    pointer-events: auto;
+  }
+  #delivery .service-copy {
+    animation: none;
+    translate: 0 calc(45px * (1 - var(--parcel)));
+    opacity: calc(0.36 + 0.64 * var(--parcel));
+  }
+  .ports .airmail path {
+    stroke-dashoffset: calc(1 - var(--branch));
+  }
+  .ports .region-links {
+    transform: translateY(calc(28px * (1 - var(--branch))));
+  }
+}
+.ports .wrap {
+  position: relative;
+  gap: 22px;
+  padding-top: clamp(80px, 9vw, 145px);
+}
+.ports .service-copy {
+  animation: none;
+  position: relative;
+  z-index: 1;
+}
+.ports .service-copy p:not(.kicker) {
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+.ports .service-copy h2 {
+  max-width: 58vw;
+}
+.ports .directory {
+  gap: 12px;
+  font-weight: 610;
+  align-self: flex-start;
+  margin-top: auto;
+  min-height: 44px;
+}
+.directory:hover {
+  color: #ffa574;
+}
+.next-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 8px 8px 14px;
+  background: white;
+  color: var(--navy);
+  border-radius: 12px;
+}
+.next-route label {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.next-route select {
+  min-width: 133px;
+  min-height: 26px;
+  cursor: pointer;
+  background: white;
+  color: var(--navy);
+  font-weight: 640;
+  font-size: 17px;
+  border: none;
+  padding: 0 5px 0 0;
+  margin-left: -3px;
+}
+.next-route button[type="button"] {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eef1f5;
+}
+.next-route button[type="button"] svg {
+  transition: rotate 0.4s;
+}
+.next-route button[type="button"]:hover svg {
+  rotate: 180deg;
+}
+.next-route .cta {
+  margin: 0 0 0 10px;
+  height: 54px;
+}
+.next-route .cta:hover {
+  color: white;
+  background: var(--navy);
+}
+.airmail {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  position: absolute;
+  top: 32%;
+  right: 1%;
+  width: 41%;
+  font-size: clamp(40px, 4.4vw, 105px);
+  font-weight: 700;
+  line-height: 0.65;
+  letter-spacing: -0.05em;
+  text-shadow: 0 2px 28px #0007;
+}
+.airmail svg {
+  flex: 1 1 0%;
+  width: 0;
+  aspect-ratio: 3.3;
+  min-width: 0;
+  overflow: visible;
+}
+.airmail path {
+  vector-effect: non-scaling-stroke;
+  stroke: #ff8a44;
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+}
+.airmail circle {
+  fill: #fff;
+  stroke: #ff8a44;
+  stroke-width: 4;
+}
+.ports:before {
+  background:
+    linear-gradient(90deg, #021225ed 0%, #03142b52 90%),
+    linear-gradient(transparent 36%, #081d36eb);
+}
+@media (max-width: 1120px) {
+  .airmail {
+    width: 36%;
+    top: 27%;
+  }
+}
+@media (max-width: 980px) {
+  .airmail {
+    position: static;
+    align-self: center;
+    width: min(91%, 520px);
+    margin: 28px 0 24px;
+  }
+  .ports .service-copy h2 {
+    max-width: none;
+  }
+  .table-copy {
+    max-width: 46vw;
+  }
+}
+@media (max-width: 740px) {
+  .sunday .table-scene {
+    flex-direction: column;
+    align-items: start;
+    justify-content: flex-end;
+  }
+  .table-scene img {
+    object-position: 77% 33%;
+    mask-image: linear-gradient(#000 80%, transparent);
+    height: 64%;
+  }
+  .table-scene:before {
+    background: linear-gradient(180deg, #160e0b0d 21%, #160e0b 62%);
+  }
+  .table-copy {
+    max-width: none;
+    padding: 42svh 0 38px;
+  }
+  .table-copy h2 {
+    font-size: clamp(47px, 13vw, 83px);
+  }
+  .table-copy h2 br {
+    display: none;
+  }
+  .table-copy h2 em {
+    margin-left: 0.13em;
+  }
+  .table-copy h2 + p {
+    margin-top: 1.6em;
+  }
+  .table-copy .slate {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 625px) {
+  .next-route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 12px 12px;
+  }
+  .next-route select {
+    min-width: 0;
+    width: 100%;
+    font-size: 16px;
+    min-height: 36px;
+  }
+  .next-route .cta {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .next-route button[type="button"] {
+    width: 38px;
+    height: 38px;
+  }
+  .airmail {
+    font-size: clamp(34px, 10vw, 52px);
+  }
+  .ports .wrap {
+    gap: 12px;
+    padding-bottom: 34px;
+  }
+}
+@media (max-width: 360px) {
+  .next-route select {
+    font-size: 14px;
+  }
+  .next-route {
+    gap: 5px;
+  }
+}
+
+@media (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+  .journey-stage .waypoints,
+  .journey-stage .film-title {
+    opacity: var(--rail-visible, 1);
+  }
+}
+@media (max-width: 740px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+  .journey-stage[data-chapter="4"] .recipe {
+    top: 67%;
+    right: 34%;
+  }
+}
+
+/* Keep both profiles in the portrait crop. Only the image moves beneath the controls. */
+#delivery .method-photo img {
+  object-position: 60% center;
+}
+#delivery .method-photo [data-media="merchant"] {
+  object-position: 53% 37%;
+}
+#delivery .method-photo [data-media="cargo"] {
+  object-position: 45% center;
+}
+#delivery .method-photo [data-media="origin"] {
+  object-position: 65% center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #delivery .method-photo img {
+    transform-origin: 53% 42%;
+    scale: 1.09;
+    transition:
+      opacity 480ms ease,
+      scale 950ms cubic-bezier(0.2, 0.73, 0.18, 1),
+      transform 240ms ease-out;
+  }
+  #delivery .method-photo img.visible {
+    scale: 1;
+  }
+}
+.ports .airmail .beacon circle:first-child {
+  fill: #ff702f;
+  opacity: 0.31;
+  stroke: none;
+}
+.ports .airmail .beacon circle:last-child {
+  stroke: #fff;
+  fill: #ff732d;
+  stroke-width: 3;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 580px) {
+  #delivery .method-photo {
+    clip-path: inset(
+      calc(12% * (1 - var(--develop, 1))) calc(8% * (1 - var(--develop, 1))) 0
+        round 12px
+    );
+    transition: clip-path 240ms ease-out;
+  }
+  #delivery .method-photo img {
+    transform: translate3d(
+        calc((0.5 - var(--lens, 0.5)) * 8%),
+        calc((var(--lens, 0.5) - 0.5) * 8%),
+        0
+      )
+      scale(var(--zoom, 1));
+  }
+  #delivery .method-photo .service-label {
+    translate: 0 calc(38px * (1 - var(--develop, 1)));
+  }
+  .ports > img {
+    animation: none;
+    transform-origin: 65% 50%;
+  }
+  .ports {
+    clip-path: inset(
+      0 calc((1 - var(--unfold, 1)) * 4%) round
+        calc((1 - var(--unfold, 1)) * 48px)
+    );
+  }
+  .ports .service-copy h2 {
+    translate: 0 calc(12px * (1 - var(--unfold, 1)));
+  }
+  .ports .airmail span:last-child {
+    opacity: calc(0.55 + 0.45 * var(--arrived, 1));
+    translate: 0 calc(10px * (1 - var(--arrived, 1)));
+  }
+  .ports:focus-within,
+  #delivery .method-photo:focus-within {
+    clip-path: none;
+  }
+}

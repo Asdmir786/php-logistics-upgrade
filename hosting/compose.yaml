@@ -1,0 +1,26 @@
+name: ravaan
+services:
+  site:
+    build:
+      context: .
+      dockerfile: hosting/Dockerfile
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      ORIGIN_KEY: ${ORIGIN_KEY:?}
+    volumes:
+      - records:/srv/site/var
+    networks: [coolify]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: coolify
+      traefik.http.routers.ravaan-origin.entrypoints: https
+      traefik.http.routers.ravaan-origin.rule: Host(`${HOST_NAME:?}`)
+      traefik.http.routers.ravaan-origin.tls: "true"
+      traefik.http.routers.ravaan-origin.tls.certresolver: letsencrypt
+      traefik.http.services.ravaan-origin.loadbalancer.server.port: "80"
+networks:
+  coolify:
+    external: true
+volumes:
+  records:

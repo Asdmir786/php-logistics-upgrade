@@ -1,0 +1,196 @@
+.interior:has(.staff-access) {
+  padding-block: clamp(26px, 4vw, 75px);
+  max-width: 1160px;
+}
+.staff-access {
+  background: white;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(416px, 1fr);
+  border-radius: 15px;
+}
+.shift-image {
+  min-height: 0;
+  height: auto;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  background: var(--navy);
+}
+.shift-image img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% center;
+}
+.shift-image figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  color: white;
+  padding: 110px 6% 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 600;
+  background: linear-gradient(transparent, #06152dee);
+  font-variant-numeric: tabular-nums;
+}
+.shift-image span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.shift-image svg {
+  color: var(--hot);
+}
+.access-content {
+  padding: clamp(32px, 3.6vw, 60px) clamp(32px, 4vw, 70px);
+}
+.access-content h1 {
+  font-size: clamp(40px, 4.2vw, 60px);
+  margin: 14px 0 10px;
+}
+.access-content > p:not(.kicker) {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.practice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  margin: 24px 0;
+  background: var(--paper);
+  border-left: 3px solid var(--hot);
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+}
+.practice span {
+  display: block;
+  padding-top: 6px;
+  color: var(--muted);
+}
+.practice b {
+  color: var(--navy);
+  letter-spacing: 0.03em;
+}
+.practice button,
+#reveal-pin {
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 650;
+  gap: 4px;
+}
+.practice button:hover,
+#reveal-pin:hover {
+  color: #b23c02;
+}
+.practice svg {
+  width: 16px;
+}
+#staff-access label {
+  font-size: 14px;
+  font-weight: 630;
+}
+.access-field {
+  border: 1px solid #b4c1ce;
+  border-radius: 7px;
+  margin: 8px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+.access-field:focus-within {
+  border-color: #0d5796;
+  box-shadow: 0 0 0 3px #217cdb20;
+}
+.access-field svg {
+  width: 18px;
+  color: var(--muted);
+}
+.access-field input {
+  border: none;
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  height: 47px;
+  outline: none;
+}
+.access-field input::placeholder {
+  color: #627184;
+}
+#staff-access .cta {
+  width: 100%;
+  margin-top: 4px;
+}
+#access-error:not(:empty) {
+  margin-bottom: 14px;
+  color: #a11f13;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.access-content .text-link {
+  display: flex;
+  justify-content: center;
+  margin: 14px auto 0;
+  min-height: 36px;
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shift-image img {
+    animation: shift-in 1.25s var(--ease) both;
+  }
+  @keyframes shift-in {
+    from {
+      transform: scale(1.08);
+    }
+  }
+}
+@media (max-width: 800px) {
+  .staff-access {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    max-width: 525px;
+  }
+  .shift-image {
+    height: clamp(95px, 16svh, 160px);
+  }
+  .shift-image img {
+    object-position: 50% 35%;
+  }
+  .shift-image figcaption {
+    padding: 60px 5% 14px;
+  }
+  .access-content {
+    padding: 24px 6% 17px;
+  }
+  .access-content h1 {
+    margin: 10px 0 7px;
+  }
+  .access-content > p:not(.kicker) {
+    font-size: 15px;
+  }
+  .practice {
+    margin: 17px 0;
+    padding: 10px;
+    font-size: 13px;
+  }
+  .access-field {
+    margin-bottom: 13px;
+  }
+  .access-content .text-link {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .practice {
+    padding-inline: 7px;
+  }
+  .practice button svg {
+    display: none;
+  }
+}

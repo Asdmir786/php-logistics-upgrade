@@ -1,0 +1,244 @@
+/* The two cuts of the R meet before the road opens. */
+.departure {
+  display: none;
+}
+.brand svg path {
+  transition: transform 0.38s var(--ease);
+}
+.brand:hover svg path:first-child {
+  transform: translateX(3px);
+}
+.brand:hover svg path + path {
+  transform: translateX(-2px);
+}
+.brand svg {
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .depart .departure {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #071d34;
+    color: white;
+    pointer-events: none;
+    place-items: center;
+    animation: uncover 0.52s 0.48s cubic-bezier(0.77, 0, 0.17, 1) both;
+  }
+  .departure div {
+    display: flex;
+    align-items: center;
+    gap: 0.23em;
+    font-size: clamp(46px, 7vw, 97px);
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+  .departure b {
+    font-weight: 850;
+    transform: skew(-8deg);
+    animation: reel-name 0.44s 0.1s var(--ease) both;
+  }
+  .departure svg {
+    width: 1.3em;
+    height: 1em;
+    color: var(--hot);
+    overflow: visible;
+  }
+  .departure path {
+    animation: route-in 0.46s var(--ease) both;
+  }
+  .departure path + path {
+    animation-delay: 0.09s;
+  }
+  .depart .hero .copy > * {
+    animation-delay: 0.64s;
+  }
+  .depart .hero .tracker {
+    animation-delay: 0.74s;
+  }
+  .depart .hero[data-frame]:not([data-frame="0"]) .copy > * {
+    animation-delay: 0s;
+  }
+  @keyframes route-in {
+    from {
+      transform: translate(-110px, 14px);
+      opacity: 0;
+    }
+  }
+  @keyframes reel-name {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(-15%);
+    }
+  }
+  @keyframes uncover {
+    0% {
+      clip-path: polygon(-26% 0, 100% 0, 100% 100%, -52% 100%);
+    }
+    100% {
+      clip-path: polygon(132% 0, 135% 0, 135% 100%, 101% 100%);
+      visibility: hidden;
+    }
+  }
+}
+.hero,
+.method-photo {
+  touch-action: pan-y pinch-zoom;
+}
+.hero .chapters {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-inline: 6px;
+}
+.hero .chapters button {
+  width: clamp(26px, 2.8vw, 58px);
+  height: 42px;
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  display: block;
+  padding: 0;
+}
+.chapters button:before,
+.chapters span {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: calc(50% - 1px);
+  height: 3px;
+  background: #ffffff6b;
+  width: 100%;
+  border-radius: 3px;
+}
+.chapters span {
+  transform: scaleX(0);
+  background: var(--hot);
+  transform-origin: left;
+}
+.chapters .passed span {
+  transform: scaleX(1);
+}
+.chapters button[aria-pressed="true"]:before {
+  background: #fba2668c;
+}
+.chapters button:hover:before {
+  background: white;
+}
+.chapters button:focus-visible {
+  outline: 2px solid white;
+}
+.hero.held .chapters button[aria-pressed="true"] span {
+  background: var(--hot);
+  min-width: 6px;
+  animation: none;
+}
+.hero.held .chapters button[aria-pressed="true"]:before {
+  background: var(--hot);
+}
+.hero .rail {
+  gap: clamp(7px, 0.75vw, 16px);
+}
+.service .method-photo {
+  isolation: isolate;
+  background: var(--navy);
+}
+.service .method-photo img {
+  transition: opacity 0.58s var(--ease);
+  animation: none;
+  object-position: 68% center;
+}
+.service .method-photo img.visible {
+  z-index: 1;
+}
+.method-photo figcaption {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 90px clamp(20px, 2.3vw, 45px) clamp(22px, 2.3vw, 50px);
+  background: linear-gradient(transparent, #07192eee);
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  color: #fff;
+}
+.service-label {
+  display: grid;
+  gap: 8px;
+  margin-right: auto;
+}
+.service-label span {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+.service-label strong {
+  font-size: clamp(23px, 2.55vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 590;
+}
+.service-arrows {
+  display: flex;
+  gap: 8px;
+}
+.service-arrows button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  color: white;
+  background: #0c233050;
+  transition:
+    background 0.24s,
+    transform 0.24s;
+}
+.service-arrows button:hover {
+  background: var(--hot);
+  transform: translateY(-3px);
+}
+@media (max-width: 740px) {
+  .hero .rail {
+    gap: 6px;
+  }
+  .hero .chapters {
+    gap: 3px;
+    margin-inline: 4px;
+  }
+  .hero .chapters button {
+    width: clamp(21px, 6vw, 36px);
+  }
+  .rail #category {
+    display: none;
+  }
+  .hero .rail #counter {
+    margin-left: auto;
+  }
+  .speed {
+    bottom: 14%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .hero .scene.outgoing {
+    display: none;
+  }
+  .home .hero .scene.current,
+  .home .hero .scene.current img,
+  .service .method-photo.watching img.visible {
+    animation: none;
+    transform: none;
+  }
+}
+
+.hero #counter {white-space:nowrap}
+@media(max-width:350px){
+ .hero .rail{gap:4px}
+ .hero .chapters button{width:18px}
+ .hero #counter{font-size:12px}
+}

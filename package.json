@@ -1,0 +1,12 @@
+{
+  "name": "ravaan-logistics",
+  "private": true,
+  "scripts": {
+    "test": "node tests/review.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "lucide-static": "^1.97.0"
+  }
+}

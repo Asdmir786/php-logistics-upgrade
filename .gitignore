@@ -1,0 +1,9 @@
+node_modules/
+var/
+.review/
+test-results/
+.env*
+.vercel/
+packages/
+*.tgz
+*.log
